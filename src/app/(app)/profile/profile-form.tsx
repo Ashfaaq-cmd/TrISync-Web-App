@@ -146,7 +146,7 @@ export default function ProfileForm({ initial }: ProfileFormProps) {
           type="date"
           value={values.targetRaceDate}
           onChange={handleChange("targetRaceDate")}
-          className={inputClass}
+          className={selectClass}
         />
       </div>
 

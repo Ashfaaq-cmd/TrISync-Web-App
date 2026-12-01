@@ -53,7 +53,7 @@ type MeasureFieldsProps = {
   onChange: (field: keyof MeasureValues, value: string) => void
   onUnitChange: (unit: Unit) => void
 }
-
+const selectClass = `${inputClass} cursor-pointer`
 // Duration, distance and heart rate. Used once per session, or once per brick leg.
 function MeasureFields({ prefix, values, unit, onChange, onUnitChange }: MeasureFieldsProps) {
   return (
@@ -204,7 +204,7 @@ export default function LogWorkoutForm({
             name="workoutId"
             value={workoutId}
             onChange={(event) => setWorkoutId(event.target.value)}
-            className={inputClass}
+            className={selectClass}
           >
             <option value="">Not part of my plan</option>
             {workouts.map((workout) => (
@@ -254,7 +254,7 @@ export default function LogWorkoutForm({
           required
           value={values.date}
           onChange={handleChange("date")}
-          className={inputClass}
+          className={selectClass}
         />
       </div>
 
