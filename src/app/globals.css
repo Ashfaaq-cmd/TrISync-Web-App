@@ -86,6 +86,10 @@ body {
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
 }
 /* Switching theme fades the colours instead of snapping */
 @media (prefers-reduced-motion: no-preference) {
