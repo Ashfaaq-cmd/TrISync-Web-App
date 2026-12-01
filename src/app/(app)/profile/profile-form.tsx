@@ -18,6 +18,7 @@ type ProfileFormProps = {
 
 const inputClass =
   "mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 text-foreground"
+const selectClass = `${inputClass} cursor-pointer`
 const labelClass = "block text-sm font-medium text-muted"
 
 export default function ProfileForm({ initial }: ProfileFormProps) {
@@ -67,7 +68,7 @@ export default function ProfileForm({ initial }: ProfileFormProps) {
           name="experienceLevel"
           value={values.experienceLevel}
           onChange={handleChange("experienceLevel")}
-          className={inputClass}
+          className={selectClass}
         >
           {LEVELS.map((level) => (
             <option key={level.value} value={level.value}>
@@ -86,7 +87,7 @@ export default function ProfileForm({ initial }: ProfileFormProps) {
           name="goal"
           value={values.goal}
           onChange={handleChange("goal")}
-          className={inputClass}
+          className={selectClass}
         >
           {GOALS.map((goal) => (
             <option key={goal.value} value={goal.value}>
@@ -106,7 +107,7 @@ export default function ProfileForm({ initial }: ProfileFormProps) {
             name="daysPerWeek"
             value={values.daysPerWeek}
             onChange={handleChange("daysPerWeek")}
-            className={inputClass}
+            className={selectClass}
           >
             {DAYS.map((day) => (
               <option key={day} value={String(day)}>
@@ -124,7 +125,7 @@ export default function ProfileForm({ initial }: ProfileFormProps) {
             name="minutesPerSession"
             value={values.minutesPerSession}
             onChange={handleChange("minutesPerSession")}
-            className={inputClass}
+            className={selectClass}
           >
             {MINUTES.map((minute) => (
               <option key={minute} value={String(minute)}>

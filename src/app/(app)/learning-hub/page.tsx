@@ -83,7 +83,7 @@ async function LearningHubContent({ searchParams }:PageProps) {
                 id="discipline-filter"
                 name="discipline"
                 defaultValue={discipline ?? ""}
-                className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="mt-1 w-full cursor-pointer rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <option value="">All disciplines</option>
                 {LOG_DISCIPLINES.map((value) => (

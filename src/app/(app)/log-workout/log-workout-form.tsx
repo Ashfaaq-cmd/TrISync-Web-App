@@ -100,7 +100,7 @@ function MeasureFields({ prefix, values, unit, onChange, onUnitChange }: Measure
               aria-label="Distance unit"
               value={unit}
               onChange={(event) => onUnitChange(event.target.value as Unit)}
-              className="mt-1 rounded-lg border border-border bg-surface px-2 py-2 text-foreground"
+              className="mt-1 cursor-pointer rounded-lg border border-border bg-surface px-2 py-2 text-foreground"
             >
               <option value="km">km</option>
               <option value="m">m</option>
@@ -231,7 +231,7 @@ export default function LogWorkoutForm({
             required
             value={values.discipline}
             onChange={handleChange("discipline")}
-            className={inputClass}
+            className={`${inputClass} cursor-pointer`}
           >
             <option value="">Choose a discipline</option>
             {DISCIPLINES.map((option) => (
