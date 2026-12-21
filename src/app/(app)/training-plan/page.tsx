@@ -1,5 +1,5 @@
 import PageHeader from "@/components/page-header"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import WorkoutCard from "@/components/workout-card"
 import { formatWorkoutDate } from "@/lib/dates"
 import { formatEnum } from "@/lib/discipline"
@@ -15,13 +15,15 @@ type PageProps = { searchParams: Promise<{ week?: string }> }
 
 export default function TrainingPlanPage({ searchParams }: PageProps) {
   return (
-    <ProtectedPage>
+    <>
       <PageHeader
         title="Your Training Plan"
         subtitle="Your personalised swim, bike and run schedule"
       />
-      <PlanContent searchParams={searchParams} />
-    </ProtectedPage>
+      <PageContentBoundary>
+        <PlanContent searchParams={searchParams} />
+      </PageContentBoundary>
+    </>
   )
 }
 

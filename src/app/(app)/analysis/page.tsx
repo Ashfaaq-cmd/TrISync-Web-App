@@ -2,7 +2,7 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import PageHeader from "@/components/page-header"
 import ProgressChart, { type ProgressKind } from "@/components/progress-chart"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import WeeklyVolumeChart from "@/components/weekly-volume-chart"
 import {
   ANALYSIS_WEEKS,
@@ -18,13 +18,15 @@ import MonthlySummarySection from "./monthly-summary-section"
 export const maxDuration = 120
 export default function AnalysisPage() {
   return (
-    <ProtectedPage>
+    <>
       <PageHeader
         title="Performance Analysis"
         subtitle="Trends across swim, bike and run"
       />
-      <AnalysisContent />
-    </ProtectedPage>
+      <PageContentBoundary>
+        <AnalysisContent />
+      </PageContentBoundary>
+    </>
   )
 }
 

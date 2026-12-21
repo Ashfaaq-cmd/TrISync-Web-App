@@ -2,7 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import PageHeader from "@/components/page-header"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import { formatWorkoutDate } from "@/lib/dates"
 import {
   DISCIPLINE_CHIP_STYLES,
@@ -18,9 +18,9 @@ import { getRecommendedResources } from "@/lib/learning"
 type PageProps = { params: Promise<{ workoutId: string }> }
 export default function WorkoutDetailsPage({ params }: PageProps){
     return (
-        <ProtectedPage>
+        <PageContentBoundary>
             <WorkoutContent params={params}/>
-        </ProtectedPage>
+        </PageContentBoundary>
     )
 }
 

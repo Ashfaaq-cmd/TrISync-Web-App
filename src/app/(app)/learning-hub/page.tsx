@@ -1,10 +1,11 @@
 import Link from "next/link"
 import { ChevronDown } from "lucide-react"
 import PageHeader from "@/components/page-header"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import ResourceCard from "@/components/resource-card"
 import { DISCIPLINE_LABELS, formatEnum } from "@/lib/discipline"
 import { getLearningResources } from "@/lib/learning"
+import { requireOnboardedUser } from "@/lib/session"
 import { MUSCLE_GROUPS } from "@/lib/validations/training-plan"
 import { LOG_DISCIPLINES } from "@/lib/validations/workout-log"
 
@@ -14,16 +15,19 @@ type PageProps = {
 
 export default function LearningHubPage({ searchParams }: PageProps) {
   return (
-    <ProtectedPage>
+    <>
       <PageHeader
         title="Learning Hub"
         subtitle="Coach-authored lessons and curated videos"
       />
-     <LearningHubContent searchParams={searchParams}/>
-    </ProtectedPage>
+      <PageContentBoundary>
+        <LearningHubContent searchParams={searchParams} />
+      </PageContentBoundary>
+    </>
   )
 }
 async function LearningHubContent({ searchParams }:PageProps) {
+  await requireOnboardedUser()
   const params = await searchParams
   // Only accept values from the known lists; anything else is ignored
   const discipline = LOG_DISCIPLINES.find((value) => value === params.discipline)

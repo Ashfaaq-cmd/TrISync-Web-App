@@ -1,6 +1,6 @@
 import Link from "next/link"
 import PageHeader from "@/components/page-header"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import {
   DISCIPLINE_CHIP_STYLES,
   DISCIPLINE_LABELS,
@@ -22,10 +22,12 @@ type PageProps = {
 
 export default function LogWorkoutPage({ searchParams }: PageProps) {
   return (
-    <ProtectedPage>
+    <>
       <PageHeader title="Log Workout" subtitle="Record a completed session" />
-      <LogWorkoutContent searchParams={searchParams} />
-    </ProtectedPage>
+      <PageContentBoundary>
+        <LogWorkoutContent searchParams={searchParams} />
+      </PageContentBoundary>
+    </>
   )
 }
 

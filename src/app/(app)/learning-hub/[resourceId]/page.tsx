@@ -4,20 +4,22 @@ import { ArrowLeft } from "lucide-react"
 import DisciplineChip from "@/components/discipline-chip"
 import MarkdownContent from "@/components/markdown-content"
 import PageHeader from "@/components/page-header"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import { formatEnum } from "@/lib/discipline"
 import { getLearningResource } from "@/lib/learning"
+import { requireOnboardedUser } from "@/lib/session"
 type PageProps = { params: Promise<{ resourceId: string }> }
 //Youtube video id are always 11 letters, digits, "-" or "_"
 const VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/
 export default function ResourcePage({ params }: PageProps){
     return (
-        <ProtectedPage>
+        <PageContentBoundary>
             <ResourceContent params={params}/>
-        </ProtectedPage>
+        </PageContentBoundary>
     )
 }
 async function ResourceContent({params}:PageProps) {
+    await requireOnboardedUser()
     const { resourceId } = await params
     const resource = await getLearningResource(resourceId)
     if(!resource) notFound()

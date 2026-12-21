@@ -1,5 +1,5 @@
 import PageHeader from "@/components/page-header"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import { requireOnboardedUser } from "@/lib/session"
 import ProfileForm from "./profile-form"
 import AvatarUploader from "@/components/avatar-uploader"
@@ -9,10 +9,12 @@ import DeleteAccountForm from "./delete-account-form"
 
 export default function ProfilePage() {
   return (
-    <ProtectedPage>
+    <>
       <PageHeader title="Profile & Settings" subtitle="Your account and training profile" />
-      <ProfileContent />
-    </ProtectedPage>
+      <PageContentBoundary>
+        <ProfileContent />
+      </PageContentBoundary>
+    </>
   )
 }
 

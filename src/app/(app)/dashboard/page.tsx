@@ -1,7 +1,7 @@
 import Link from "next/link"
 import DisciplineChip from "@/components/discipline-chip"
 import PageHeader from "@/components/page-header"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import WeeklyVolumeChart from "@/components/weekly-volume-chart"
 import { getDashboardData } from "@/lib/dashboard"
 import { formatLogDate } from "@/lib/dates"
@@ -11,13 +11,15 @@ import { requireOnboardedUser } from "@/lib/session"
 
 export default function DashboardPage() {
   return (
-    <ProtectedPage>
+    <>
       <PageHeader
         title="Dashboard"
         subtitle="This week's overview across swim, bike and run"
       />
-      <DashboardContent />
-    </ProtectedPage>
+      <PageContentBoundary>
+        <DashboardContent />
+      </PageContentBoundary>
+    </>
   )
 }
 

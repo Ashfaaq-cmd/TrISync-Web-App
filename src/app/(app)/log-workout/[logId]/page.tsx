@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import PageHeader from "@/components/page-header"
-import ProtectedPage from "@/components/protected-page"
+import PageContentBoundary from "@/components/page-content-boundary"
 import { requireOnboardedUser } from "@/lib/session"
 import { MAX_LEGS } from "@/lib/validations/workout-log"
 import { getLogForUser } from "@/lib/workout-log"
@@ -11,10 +11,12 @@ type PageProps = { params: Promise<{ logId: string }> }
 
 export default function EditLogPage({ params }: PageProps) {
   return (
-    <ProtectedPage>
+    <>
       <PageHeader title="Edit Session" subtitle="Update a logged workout" />
+      <PageContentBoundary>
       <EditLogContent params={params} />
-    </ProtectedPage>
+      </PageContentBoundary>
+    </>
   )
 }
 
