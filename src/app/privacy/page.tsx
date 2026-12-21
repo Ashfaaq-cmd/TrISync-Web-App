@@ -66,8 +66,7 @@ export default function PrivacyPage() {
         <ul className={listClass}>
           <li>To run the app: your plans, logs, charts, feedback and summaries.</li>
           <li>
-            To evaluate the prototype for the dissertation. [Describe whether results are
-            anonymised and how long they are kept, after your ethics guidance.]
+            To evaluate the prototype for the dissertation.
           </li>
         </ul>
         <p className="text-foreground">
