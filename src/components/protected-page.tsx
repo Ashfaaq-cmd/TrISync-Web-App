@@ -13,7 +13,7 @@ return <>{children}</>
 // Wrap any page that needs a signed-in user who has finished onboarding
 export default function ProtectedPage({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<p className="p-8 text-muted">Loading...</p>}>
+    <Suspense fallback={null}>
       <Gate>{children}</Gate>
     </Suspense>
   )
