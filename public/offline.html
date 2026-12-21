@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2563EB" />
+    <title>TriSync - Offline</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0b1220;
+        color: #f3f4f6;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      main { max-width: 28rem; padding: 2rem; text-align: center; }
+      img { width: 12rem; max-width: 80%; height: auto; margin-bottom: 1.25rem; }
+      h1 { margin: 0 0 .75rem; font-size: 1.75rem; }
+      p { color: #9ca3af; line-height: 1.6; }
+      button {
+        border: 0;
+        border-radius: .5rem;
+        background: #2563eb;
+        color: white;
+        padding: .75rem 1rem;
+        font: inherit;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/logo-black.png" alt="TriSync" />
+      <h1>You are offline</h1>
+      <p>Reconnect to the internet to sync and view the latest training data.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>
